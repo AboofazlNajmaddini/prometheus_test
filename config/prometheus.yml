@@ -23,9 +23,9 @@ scrape_configs:
   - job_name: "node"
     static_configs:
       - targets: ["172.17.0.1:9100"]
-  #    - file_sd_configs:
- #       - files:
- #         file: file-sd/ansible-demo.yml
+#     - file_sd_configs:
+#        - files:
+#          file: file-sd/ansible-demo.yml
         labels:
           app: "node-exporter"
   
@@ -87,7 +87,7 @@ scrape_configs:
         replacement: 172.17.0.1:9115  
       - target_label: __param_hostname
         replacement: www.google.com
-        
+
   - job_name: 'push-gateway'
     honor_labels: true
     static_configs:

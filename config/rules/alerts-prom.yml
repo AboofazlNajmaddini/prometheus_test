@@ -11,8 +11,3 @@ groups:
         annotations:
           description: 'The Prometheus Server configuration failed to load successfully. Try using `promtool`.'
           dashboard: 'null'
-
-
-
-
-
