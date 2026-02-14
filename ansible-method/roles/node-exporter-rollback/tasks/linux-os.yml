@@ -1,0 +1,24 @@
+---
+#this role uninstalls the Node Exporter from the server
+
+- name: stop the systemd service
+  systemd:
+      name: "{{ job_name }}"
+      state: stopped
+
+- name: remove the systemd service
+  file: 
+    path: /etc/systemd/system/{{ job_name }}.service
+    state: absent
+
+- name: remove the binary
+  file:
+    path: /usr/local/bin/{{ job_name }}
+    state: absent
+
+- name: remove the node exporter system user
+  user: 
+    name: "{{ job_name }}"
+    state: absent
+
+...

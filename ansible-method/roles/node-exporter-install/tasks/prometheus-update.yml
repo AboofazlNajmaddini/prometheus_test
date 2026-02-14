@@ -1,0 +1,16 @@
+#copy yml to server and replace
+#curl
+
+- name: copy updated prometheus.yml to Prometheus server
+  template:
+    src: templates/prometheus.yml.j2
+    dest: "{{ file_path }}/prometheus.yml"
+    owner: "{{ admin }}"
+    group: "{{ admin }}"
+    mode: 0755
+
+- name: push configuration change to Prometheus server
+  uri:
+    url: http://localhost:9090/-/reload
+    method: POST
+    

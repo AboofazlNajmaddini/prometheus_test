@@ -1,0 +1,17 @@
+---
+#copy yml to server and replace
+
+- name: copy updated prometheus.yml to Prometheus server
+  template:
+    src: templates/ansible-demo.yml.j2
+    dest: "{{ file_path }}/ansible-demo.yml"
+    owner: "{{ admin }}"
+    group: "{{ admin }}"
+    mode: 0755
+#curl
+
+- name: push configuration change to Prometheus server
+  uri:
+    url: http://localhost:9090/-/reload
+    method: POST
+    

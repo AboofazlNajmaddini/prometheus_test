@@ -1,0 +1,7 @@
+  - targets:
+{% for host in groups["testing"] %}
+    - {{ host }}:9100
+{% endfor %}
+    labels:
+      team: raptors
+      env: 6ixtest-GTA

@@ -1,0 +1,13 @@
+---
+
+- hosts: test-nodes
+  become: True
+  roles:
+    #- update-system
+    - node-exporter-install
+
+- hosts: prometheus
+  become: True
+  roles:
+    - prometheus-config-update
+...

@@ -1,0 +1,51 @@
+---
+#this role installs the Node Exporter as a systemd service
+
+- name: add system user
+  user:
+    name: "{{ job_name }}"
+    system: True
+    comment: Node Exporter Service
+    shell: /usr/sbin/nologin
+    create_home: False
+
+- name: download and extract binary
+  unarchive:
+      src: "{{ binary_url }}"
+      dest: /{{ work_dir }}/
+      exclude:
+        - LICENSE
+        - NOTICE
+      extra_opts: [--strip-components=1]
+      list_files: True
+      remote_src: True
+
+- name: move binary and set ownership
+  copy:
+    src: /{{ work_dir }}/{{ job_name }}
+    dest: /usr/local/bin
+    owner: "{{ job_name }}"
+    group: "{{ job_name }}"
+    mode: 0755
+    remote_src: True
+
+- name: create systemd service file
+  template:
+      src: templates/{{ job_name }}.service
+      dest: /etc/systemd/system/
+      owner: "{{ job_name }}"
+      group: "{{ job_name }}"
+
+- name: start and enable {{ job_name }} service
+  systemd:
+      name: "{{ job_name }}"
+      daemon_reload: True
+      state: started
+      enabled: True
+
+- name: delete {{ job_name }} binary in /{{ work_dir }}/ 
+  file:
+    path: /{{ work_dir }}/{{ job_name }}
+    state: absent
+
+...

@@ -1,0 +1,7 @@
+---
+
+- name: update all packages
+  apt:
+    name: '*'
+    state: latest
+...

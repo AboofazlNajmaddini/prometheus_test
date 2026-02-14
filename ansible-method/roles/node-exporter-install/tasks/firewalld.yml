@@ -1,0 +1,10 @@
+---
+
+- name: open port 9100
+  firewalld:
+    port: 9100/tcp
+    state: enabled
+    permanent: True
+    immediate: True
+
+...

@@ -1,0 +1,19 @@
+---
+
+- import_tasks: linux-os.yml
+  when: |
+    ansible_os_family == "RedHat" or 
+    ansible_os_family == "CentOS" or
+    ansible_os_family == "Debian"
+- import_tasks: macosx-os.yml
+  when: ansible_os_family == "Darwin" 
+
+- import_tasks: firewalld.yml
+  when: |
+    ansible_os_family == "RedHat" 
+
+- import_tasks: windows-os.yml
+  when: ansible_os_family == "Windows" 
+
+
+...
